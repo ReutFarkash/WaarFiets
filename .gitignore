@@ -1,0 +1,22 @@
+
+# Xcode
+.DS_Store
+*.xcodeproj
+*.xcworkspace
+*.playground
+*.build
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM
+# Swift Package Manager
+.swiftpm/
+# CocoaPods
+Pods/
+# Carthage
+Carthage/Build/
+# General
+.vscode/
+.idea/
+.env

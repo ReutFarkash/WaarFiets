@@ -2,10 +2,11 @@
 //  Persistence.swift
 //  WaarFiets
 //
-//  Created by Reut Farkash on 27/10/2025.
+//  Created by Reut Farkash on 24/10/2025.
 //
 
 import CoreData
+import CoreLocation
 
 struct PersistenceController {
     static let shared = PersistenceController()
@@ -14,9 +15,11 @@ struct PersistenceController {
     static let preview: PersistenceController = {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
-        for _ in 0..<10 {
+        for i in 0..<10 {
             let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
+            newItem.timestamp = Date().addingTimeInterval(Double(i) * -3600)
+            newItem.latitude = 37.334_900
+            newItem.longitude = -122.009_020
         }
         do {
             try viewContext.save()
